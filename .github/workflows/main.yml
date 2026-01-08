@@ -1,0 +1,10 @@
+name: AI_Project_Check
+on: [push] 
+
+jobs:
+  test-job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run My Tests
+        run: python test_logic.py
