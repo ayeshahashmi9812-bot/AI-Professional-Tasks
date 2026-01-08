@@ -1,10 +1,17 @@
 name: AI_Project_Check
-on: [push] 
-
+on: [push]
 jobs:
   test-job:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
       - name: Run My Tests
-        run: python test_logic.py
+        run: |
+          python $(find . -name "test_logic.py")
